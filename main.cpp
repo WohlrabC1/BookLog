@@ -10,7 +10,8 @@ using namespace std;
 int menu();
 
 int main() {
-    menu();
+    int choice = menu();
+
     // need to add, update, display, and delete objects from a list
     // have shelves for read books, to be read, favorites (vectors??)
 
