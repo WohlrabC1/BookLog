@@ -23,16 +23,15 @@ public:
 
     // Getters
     string getSHelfName() const;
-    vector<Book> getShelf() const;
 
     //Setters
     void setShelfName(string shelfName);
 
-    void addBook(Book book) const;
-    void rmeoveBook(Book book) const;
-    void removeBook(int index) const;
-    void clearShelf() const;
-
+    void addBook(Book book);
+    void removeBook(string title);
+    void removeBook(int index);
+    void clearShelf();
+    void displayShelf() const;
 };
 
 

@@ -12,6 +12,52 @@ int menu();
 int main() {
     int choice = menu();
 
+    while (choice != 5) {
+        switch (choice) {
+            case 1: {
+                cout << "Enter Book Title: ";
+                string title;
+                getline(cin, title);
+
+                cout << "Enter Author Name: ";
+                string author;
+                getline(cin, author);
+
+                cout << "Enter ISBN: ";
+                string isbn;
+                getline(cin, isbn);
+
+                cout << "Enter price: ";
+                double price;
+                cin >> price;
+
+                cout << "Is this an audio book? (1 for yes, 2 for no)";
+                int audio;
+                cin >> audio;
+                if (audio == 1) {
+                    cout << "Enter Length in Minutes (numbers only!): ";
+                    int length;
+                    cin >> length;
+
+                    cout << "Enter Narrator: ";
+                    string narrator;
+                    cin >> narrator;
+                    Audio_Book book1 = Audio_Book(title, author, isbn, price, length, narrator);
+                }
+
+                else if (audio == 2) {
+                    cout << "Enter Length in Pages (numbers only!): ";
+                    int length;
+                    cin >> length;
+
+                    Book new_book = Book(title, author, isbn, price, length);
+                }
+
+            }
+
+        }
+    }
+
     // need to add, update, display, and delete objects from a list
     // have shelves for read books, to be read, favorites (vectors??)
 
@@ -34,4 +80,8 @@ int menu() {
     cout << "Enter your choice: ";
     int choice;
     cin >> choice;
+
+    if (choice > 5 || choice < 1) {
+        menu();
+    }
 }

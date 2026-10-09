@@ -3,19 +3,47 @@
 //
 
 #include "Shelf.h"
+#include <iostream>
 
+using namespace std;
 
-Shelf();
-Shelf(string shelfName);
+Shelf::Shelf() {
+    string shelfName = "To Be Read";
+    vector<Book> tbr;
+}
+Shelf::Shelf(string shelfName) {
+    this->shelfName = shelfName;
+    vector<Book> books;
+}
 
 // Getters
-string getSHelfName() const;
-vector<Book> getShelf() const;
+string Shelf::getSHelfName() const {
+    return shelfName;
+}
 
 //Setters
-void setShelfName(string shelfName);
+void Shelf::setShelfName(string shelfName) {
+    this->shelfName = shelfName;
+}
 
-void addBook(Book book) const;
-void rmeoveBook(Book book) const;
-void removeBook(int index) const;
-void clearShelf() const;
+void Shelf::addBook(Book book) {
+    books.push_back(book);
+}
+void Shelf::removeBook(string title) {
+    for (int i = 0; i < books.size(); i++) {
+        if (title == books[i].get_title()) {
+            books.erase(books.begin() + i);
+        }
+    }
+}
+void Shelf::removeBook(int index) {
+    books.erase(books.begin() + index);
+}
+void Shelf::clearShelf() {
+    books.clear();
+}
+void Shelf::displayShelf() const {
+    for (int i = 0; i < books.size(); i++) {
+        cout << books[i] << endl;
+    }
+}

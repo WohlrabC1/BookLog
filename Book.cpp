@@ -8,12 +8,11 @@
 using namespace std;
 
 Book::Book() {
-    title = "Teaching Computational Thinking: An Integrative Approach for Middle and High School Learning";
-    author.push_back("Maureen D. Neumann");
-    author.push_back("Lisa Dion");
-    ISBN = "978-0262045056";
-    retail_price = 45.00;
-    length = 200;
+    title;
+    author;
+    ISBN;
+    retail_price;;
+    length;;
 }
 
 Book::Book(string title, string author, string ISBN, double price, int length) {

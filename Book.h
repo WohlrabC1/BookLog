@@ -5,9 +5,10 @@
 #ifndef POLYMORPHISM_BOOK_H
 #define POLYMORPHISM_BOOK_H
 
+#include <ostream>
 #include <string>
 #include <vector>
-using std::string, std::vector;
+using std::string, std::vector, std::endl;
 
 class Book {
 protected:
@@ -48,6 +49,12 @@ public:
 
     // Get book's information
     virtual string get_info() const;
+
+    friend std::ostream& operator<<(std::ostream&os, const Book& book) {
+        os << " " <<  book.get_title() << " " <<  book.get_author() << " " << book.get_ISBN() << " " <<
+            book.get_retail_price() << " " << book.get_length_with_unit() <<  endl;
+    }
+
 };
 
 
