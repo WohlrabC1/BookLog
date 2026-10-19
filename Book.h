@@ -53,6 +53,7 @@ public:
     friend std::ostream& operator<<(std::ostream&os, const Book& book) {
         os << " " <<  book.get_title() << " " <<  book.get_author() << " " << book.get_ISBN() << " " <<
             book.get_retail_price() << " " << book.get_length_with_unit() <<  endl;
+        return os;
     }
 
 };
