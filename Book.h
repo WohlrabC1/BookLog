@@ -37,7 +37,7 @@ public:
     string get_ISBN() const;
     double get_retail_price() const;
     int get_length() const;
-    string get_length_with_unit() const;
+    virtual string get_length_with_unit() const;
 
     // Setters
     void set_title(string title);

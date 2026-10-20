@@ -19,7 +19,7 @@ public:
 
     // Getter
     string get_narrator() const;
-    string get_length_with_unit() const;
+    string get_length_with_unit() const override;
 
     // Setter
     void set_narrator(string narrator);

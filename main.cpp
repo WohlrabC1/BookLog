@@ -7,8 +7,11 @@
 #include "Shelf.h"
 #include <iostream>
 #include <sstream>
+#include <memory>
+#include <fstream>
 
 using namespace std;
+void loadShelves(const string& filename);
 vector<Shelf> shelves;
 int menu();
 bool add_book_to_shelf(string shelf_name, Book book);
@@ -18,8 +21,12 @@ double validate_double(const string& prompt);
 unique_ptr<Book> create_book();
 string lower(string word);
 int find_or_create_shelf(vector<Shelf>& shelves, const string& shelf_name);
+void saveShelves(vector<Shelf>& shelves, string& filename);
+void loadShelves(string& filename);
 
 int main() {
+    loadShelves("BookLog.json");
+
     int choice = menu();
 
     while (choice != 5) {
@@ -53,7 +60,7 @@ int main() {
                 shelves[shelfIndex].displayShelf();
 
                 string book_to_update = validate_strings("Which book would you like to update?");
-                string audio = lower(validate_strings("is it an audio book? (yes/no"));
+                string audio = lower(validate_strings("is it an audio book? (yes/no)"));
                 shared_ptr<Book> update_book = nullptr;
                 if (audio == "yes") {
                     update_book = shelves[shelfIndex].find_book(book_to_update);
@@ -99,27 +106,32 @@ int main() {
                 }
 
                 else if (lower(field_to_update) == "narrator") {
-                    // shared_ptr<Audio_Book> audio_book = dynamic_cast<shared_ptr<Audio_Book>>(update_book);
-                    // string narrator = validate_strings("New narrator: ");
-                    // audio_book->set_narrator(narrator);
+                    shared_ptr<Audio_Book> audio_book = dynamic_pointer_cast<Audio_Book>(update_book);
+                    string narrator = validate_strings("New narrator: ");
+                    audio_book->set_narrator(narrator);
                 }
 
                 update_book->get_info();
                 break;
             }
-                // need to add, update, display, and delete objects from a list
-                // have shelves for read books, to be read, favorites (vectors??)
 
-                // declare functions to add vector to shelf, delete from, etc.
-                // prompt the user for a shelf name (i.e tbr, read, favorites, etc.)
-                // prompt user for action
-                // perform action on shelf name
-                // track shelves in its own vector or other list
         }choice = menu();
     }
 
 }
 
+
+void loadShelves(const string& filename) {
+    ifstream file(filename);
+
+    if (!file.is_open()) {
+        cout << "Unable to open file" << endl;
+    }
+    std::string line;
+    while (std::getline(file, line)) {
+        std::cout << line << std::endl;
+    }
+}
 
 /** function that takes no parameters and displays a list of choices
  * to the user. When the user makes their choice, the choice is returned
@@ -298,5 +310,26 @@ double validate_double(const string& prompt) {
             return num;
         }
     }
+
+}
+
+void saveShelves(vector<Shelf>& shelves, string& filename) {
+    ofstream file(filename);
+
+    if (file.is_open()) {
+        for (Shelf s : shelves) {
+            for (shared_ptr<Book> b : s.getBooks()) {
+                string title = b->get_title();
+                string author = b->get_author();
+                string ISBN = b->get_ISBN();
+                double price = b->get_retail_price();
+                
+                shared_ptr<Audio_Book> audio_book = dynamic_pointer_cast<Audio_Book>(b);
+                int length = b->get_length();
+
+            }
+        }
+    }
+
 
 }

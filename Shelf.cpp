@@ -10,7 +10,7 @@ using namespace std;
 
 Shelf::Shelf() {
     string shelfName = "To Be Read";
-    vector<Book> tbr;
+    vector<Book> books;
 }
 Shelf::Shelf(string shelfName) {
     this->shelfName = shelfName;
@@ -62,4 +62,8 @@ void Shelf::displayShelf() const {
     for (int i = 0; i < books.size(); i++) {
         cout << books[i]->get_info() << endl;
     }
+}
+
+int Shelf::getShelfSize() {
+    return books.size();
 }

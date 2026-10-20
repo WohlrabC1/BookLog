@@ -35,7 +35,9 @@ public:
     shared_ptr<Book> find_book(string title);
     void clearShelf();
     void displayShelf() const;
+    int getShelfSize();
 };
+
 
 
 #endif //M2OEP_CWOHLRAB_SHELF_H
