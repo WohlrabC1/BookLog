@@ -1,4 +1,4 @@
-shelf, title, authors, ISBN, price, length, narrator
-tbr,friends,{june bug/},1234,1234,1234,none
-tbr,gnomes,{dream/},555,6666,8888,george
-tbr,book lovers,{emily/henry/},12345,23456,66666,none
+shelf, title, authors, Genre, ISBN, price, length, narrator3
+favorites,Book Lovers,{Emily Henry/},Romance,123,23.5,369,none
+favorites,Great Big Beautiful Life,{Emily Henry/},Romance,234,34.5,450,none
+favorites,Carrie Soto Is Back,{Taylor Jenkins Reid/},Historical Fiction,233,333,444,none

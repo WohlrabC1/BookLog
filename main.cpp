@@ -48,6 +48,15 @@ int main() {
                 break;
             }
                 case 3: {
+                cout << "current shelves: ";
+                for (int i = 0; i < shelves.size(); i++) {
+                    if (i == shelves.size() - 1) {
+                        cout << shelves[i].getShelfName() << endl;
+                    }
+                    else {
+                        cout << shelves[i].getShelfName() << ",";
+                    }
+                }
                 string shelf_name = validate_strings("Which shelf would you like to see?");
                 int shelfIndex = find_or_create_shelf(shelves, shelf_name);
                 shelves[shelfIndex].displayShelf();
