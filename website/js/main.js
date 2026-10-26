@@ -21,6 +21,7 @@ function loadLibrary() {
                 shelf, 
                 title, 
                 authors, 
+                genre,
                 ISBN, 
                 price, 
                 length, 
@@ -31,6 +32,7 @@ function loadLibrary() {
             const book = {
                 title,
                 authors,
+                genre,
                 ISBN, 
                 price: Number(price), 
                 length: Number(length), 
@@ -59,4 +61,4 @@ function renderLibrary() {
 }
 
 
-loadLibrary().catch(console.error);
+loadLibrary();
