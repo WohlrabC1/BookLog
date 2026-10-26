@@ -14,8 +14,8 @@ private:
 public:
     // Constructors
     Audio_Book();
-    Audio_Book(string title, string author, string ISBN, double price, int length, string narrator);
-    Audio_Book(string title, vector<string> authors, string ISBN, double price, int length, string narrator);
+    Audio_Book(string title, string author, string genre, string ISBN, double price, int length, string narrator);
+    Audio_Book(string title, vector<string> authors, string genre, string ISBN, double price, int length, string narrator);
 
     // Getter
     string get_narrator() const;

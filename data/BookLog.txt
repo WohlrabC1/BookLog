@@ -1,4 +1,4 @@
-shelf, title, authors, ISBN, price, length, narrator3
+shelf, title, authors, ISBN, price, length, narrator
 tbr,friends,{june bug/},1234,1234,1234,none
 tbr,gnomes,{dream/},555,6666,8888,george
 tbr,book lovers,{emily/henry/},12345,23456,66666,none

@@ -10,24 +10,27 @@ using namespace std;
 Book::Book() {
     title;
     author;
+    genre;
     ISBN;
     retail_price;;
     length;;
 }
 
-Book::Book(string title, string author, string ISBN, double price, int length) {
+Book::Book(string title, string author, string genre, string ISBN, double price, int length) {
     this->title = title;
     this->author.push_back(author);
+    this->genre = genre;
     this->ISBN = ISBN;
     retail_price = price;
     this->length = length;
 }
 
-Book::Book(string title, vector<string> authors, string ISBN, double price, int length) {
+Book::Book(string title, vector<string> authors, string genre, string ISBN, double price, int length) {
     this->title = title;
     for (string &a : authors) {
         this->author.push_back(a);
     }
+    this->genre = genre;
     this->ISBN = ISBN;
     retail_price = price;
     this->length = length;
@@ -46,6 +49,10 @@ string Book::get_author() const {
 
 vector<string> Book::get_authors() const {
     return author;
+}
+
+string Book::get_genre() const {
+    return genre;
 }
 
 string Book::get_ISBN() const {
@@ -80,6 +87,10 @@ void Book::set_authors(vector<string> authors) {
     }
 }
 
+void Book::set_genre(string genre) {
+    this->genre = genre;
+}
+
 void Book::set_ISBN(string ISBN) {
     this->ISBN = ISBN;
 }
@@ -108,6 +119,7 @@ string Book::get_info() const {
     }
     info += "\n";
 
+    info += "Genre: " + genre + "\n";
     // ISBN
     info += "ISBN: " + ISBN + "\n";
 
