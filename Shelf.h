@@ -7,8 +7,7 @@
 #include <vector>
 #include "Book.h"
 #include <memory>
-#include "Audio_book.h"
-using namespace std;
+
 #ifndef M2OEP_CWOHLRAB_SHELF_H
 #define M2OEP_CWOHLRAB_SHELF_H
 

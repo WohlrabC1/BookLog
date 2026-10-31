@@ -30,6 +30,7 @@ public:
     Book(string title, string author, string genre, string ISBN, double price, int length);
     Book(string title, vector<string> authors, string genre, string ISBN, double price, int length);
 
+    virtual ~Book() = default;
     // Getters
     string get_title() const;
     // If multiple authors, returns the first

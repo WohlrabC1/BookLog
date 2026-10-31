@@ -8,12 +8,12 @@
 using namespace std;
 
 Book::Book() {
-    title;
-    author;
-    genre;
-    ISBN;
-    retail_price;;
-    length;;
+    title = "";
+    author = {};
+    genre = "";
+    ISBN = "";
+    retail_price = 0.0;
+    length = 0;
 }
 
 Book::Book(string title, string author, string genre, string ISBN, double price, int length) {

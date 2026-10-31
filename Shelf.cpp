@@ -10,11 +10,9 @@ using namespace std;
 
 Shelf::Shelf() {
     string shelfName = "To Be Read";
-    vector<Book> books;
 }
 Shelf::Shelf(string shelfName) {
     this->shelfName = shelfName;
-    vector<Book> books;
 }
 
 // Getters
@@ -22,7 +20,7 @@ string Shelf::getShelfName() const {
     return shelfName;
 }
 const vector<shared_ptr<Book>>& Shelf::getBooks() const {
-    return move(books);
+    return books;
 }
 
 //Setters
@@ -37,6 +35,7 @@ void Shelf::removeBook(string title) {
     for (int i = 0; i < books.size(); i++) {
         if (title == books[i]->get_title()) {
             books.erase(books.begin() + i);
+            return;
         }
     }
 }
@@ -47,6 +46,7 @@ shared_ptr<Book> Shelf::find_book(string title) {
             return b;
         }
     }
+    return null_ptr;
 }
 void Shelf::removeBook(int index) {
     books.erase(books.begin() + index);

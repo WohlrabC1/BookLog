@@ -12,4 +12,19 @@ add_executable(M2OEP_cwohlrab
         Book.h
         main.cpp
         Shelf.cpp
-        Shelf.h)
+        Library.cpp
+        Library.h
+        Shelf.h
+)
+add_executable(LibraryServer
+        Audio_Book.cpp
+        Audio_Book.h
+        Book.cpp
+        Book.h
+        main.cpp
+        Shelf.cpp
+        Shelf.h
+        Library.cpp
+        Library.h
+        server.cpp
+)
