@@ -9,7 +9,7 @@
 using namespace std;
 
 Shelf::Shelf() {
-    string shelfName = "To Be Read";
+    shelfName = "To Be Read";
 }
 Shelf::Shelf(string shelfName) {
     this->shelfName = shelfName;
@@ -46,10 +46,12 @@ shared_ptr<Book> Shelf::find_book(string title) {
             return b;
         }
     }
-    return null_ptr;
+    return nullptr;
 }
 void Shelf::removeBook(int index) {
-    books.erase(books.begin() + index);
+    if (index >= 0 && index < books.size()) {
+        books.erase(books.begin() + index);
+    }
 }
 void Shelf::clearShelf() {
     books.clear();

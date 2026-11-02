@@ -1,5 +1,5 @@
 
-#include "LibraryData.h"
+#include "Library.h"
 #include "Audio_Book.h"
 
 #include <fstream>
@@ -27,7 +27,7 @@ void loadShelves(const string& filename) {
         }
 
         stringstream ss(line);
-        string shelf_name, title, author1, ISBN, price, length, narrator;
+        string shelf_name, title, author1, genre, ISBN, price, length, narrator;
         getline(ss, shelf_name, ',');
         getline(ss, title, ',');
         getline(ss, author1, ',');
@@ -41,6 +41,7 @@ void loadShelves(const string& filename) {
             author_names.push_back(name_of_author);
         }
 
+        getline(ss, genre, ",");
         getline(ss, ISBN, ',');
         getline(ss, price, ',');
         double price1 = stod(price); // https://www.geeksforgeeks.org/cpp/cpp-program-for-string-to-double-conversion/
@@ -50,12 +51,12 @@ void loadShelves(const string& filename) {
 
         int index = find_or_create_shelf(shelves, shelf_name);
         if (narrator == "none") {
-            shared_ptr<Book> new_book = make_unique<Book>(title, author_names, ISBN, price1, length1);
+            shared_ptr<Book> new_book = make_shared<Book>(title, author_names, genre, ISBN, price1, length1);
             shelves[index].addBook(new_book);
         }
 
         else {
-            shared_ptr<Book> new_book = make_unique<Audio_Book>(title, author_names, ISBN, price1, length1,narrator);
+            shared_ptr<Book> new_book = make_shared<Audio_Book>(title, author_names, genre, ISBN, price1, length1,narrator);
             shelves[index].addBook(new_book);
         }
     }
@@ -63,7 +64,7 @@ void loadShelves(const string& filename) {
 
 int find_or_create_shelf(vector<Shelf>& shelves,const string& shelf_name) {
     for (int i = 0; i < shelves.size(); i++) {
-        if (lower(shelves[i].getShelfName()) == lower(shelf_name)) {
+        if (shelves[i].getShelfName() == shelf_name) {
             return i;
         }
     }
@@ -81,7 +82,7 @@ void saveShelves(vector<Shelf>& shelves, string filename)
     if (file.is_open())
     {
 
-        file << "shelf, " << "title, " << "authors, " << "ISBN, " << "price, " << "length, " << "narrator3"<< endl;
+        file << "shelf, " << "title, " << "authors, "  << "genre, " << "ISBN, " << "price, " << "length, " << "narrator3"<< endl;
         for (Shelf s : shelves)
         {
             for (shared_ptr<Book> b : s.getBooks())
@@ -95,6 +96,7 @@ void saveShelves(vector<Shelf>& shelves, string filename)
                 for (int num = 0; num < authors.size(); num++) {
                     list_author += authors[num] += slash;
                 }
+                string genre = b->get_genre();
                 string isbn = b->get_ISBN();
                 double price = b->get_retail_price();
                 string shelf = s.getShelfName();
@@ -102,14 +104,14 @@ void saveShelves(vector<Shelf>& shelves, string filename)
                 {
                     int length = audio_book->get_length();
                     string narrator = audio_book->get_narrator();
-                    file << shelf << ',' << title << ',' << "{" << list_author << "}" <<  "," <<isbn << ',' << price <<
+                    file << shelf << ',' << title << ',' << "{" << list_author << "}" <<  "," << genre << "," << isbn << ',' << price <<
                        ',' << length << ',' << narrator << endl;
                 }
                 else
                 {
                     int length = b->get_length();
                     string narrator = "none";
-                    file << shelf << ',' << title << ',' << "{" << list_author << "}" <<  "," <<isbn << ',' << price <<
+                    file << shelf << ',' << title << ',' << "{" << list_author << "}" <<  ","<< genre << ","  <<isbn << ',' << price <<
                        ',' << length << ',' << narrator << endl;
                 }
             }

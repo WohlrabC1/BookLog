@@ -1,21 +1,122 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-  </head>
-  <body>
-    <div class="tab">
-      <button class="tablinks" onclick="openTab(event, 'Library')">
-        Library
-      </button>
-      <button class="tablinks" onclick="openTab(event, 'Stats')">Stats</button>
-    </div>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <div id="Library" class="tabcontent">
-      <h3>Library</h3>
-      <div id="library-root"></div>
-    </div>
-    <div id="Stats" class="tabcontent">
-      <h3>Stats</h3>
+    <title>BookLog | Your Personal Library</title>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h1>BookLog<span>.</span></h1>
+          <p>Your personal library</p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">WORKSPACE</p>
+
+          <button
+            type="button"
+            class="tablinks active"
+            onclick="openTab(event, 'Library')"
+          >
+            <span class="nav-icon">▤</span>
+            Library
+          </button>
+
+          <button
+            type="button"
+            class="tablinks"
+            onclick="openTab(event, 'Stats')"
+          >
+            <span class="nav-icon">▥</span>
+            Statistics
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Every book tells a story.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <div class="header-welcome">
+            <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
+
+            <h2>Welcome to BookLog.</h2>
+          </div>
+        </header>
+
+        <section id="Library" class="tabcontent">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR COLLECTION</p>
+
+              <h2>My Library</h2>
+
+              <p>Your books, your shelves, your stories.</p>
+            </div>
+          </div>
+
+          <section class="library-section">
+            <div class="section-header">
+              <div>
+                <h3>My Shelves</h3>
+              </div>
+            </div>
+
+            <div id="library-root">
+              <div class="empty-state">
+                <p>
+                  Your shelves will appear here once your collections are
+                  loaded.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section id="BookDetails" class="book-details-page" hidden>
+            <button type="button" id="back-to-shelf" class="back-button">
+              ← Back to Shelf
+            </button>
+
+            <div id="book-details-root"></div>
+          </section>
+        </section>
+
+        <section id="Stats" class="tabcontent">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR READING JOURNEY</p>
+
+              <h2>Reading Statistics</h2>
+
+              <p>Explore your personal book collection.</p>
+            </div>
+          </div>
+
+          <section class="stats-section">
+            <div id="stats-root">
+              <div class="empty-state">
+                <h3>Your reading journey starts here.</h3>
+
+                <p>
+                  Your reading statistics will appear as your library grows.
+                </p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <footer class="site-footer">
+          <p>BookLog · A little space for a lot of stories.</p>
+        </footer>
+      </main>
     </div>
 
     <script src="./js/main.js"></script>
