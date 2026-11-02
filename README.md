@@ -12,7 +12,7 @@
 #### It uses html, css, and javascript to maintain the website.C++ to maintain the book log, and python to communicate between the front and backend using a flask app. It starts in C++ to create and update the shelves. Then python translates the booklog.txt file into a json file and sends it to the web page.The javascript reads the json file, breaks down teh data, and then creates the functionality for the webpage elements. The html calls the javascript function and formats the data for the user using the CSS stylesheet. 
 
 ### Known Bugs
-#### The clicker for the book card leads to a dead-end that can only be worked around by refreshing the page. 
+#### The clicker for the book card leads to a dead-end that can only be worked around by refreshing the page. Some of my files duplicated outside of their original folders, but it's not affecting the website. 
 
 ### Future Work
 #### I hope to add covers to the book cards, let the user add/remove books from the webpage, and have more statistics calculated. I would also like to find a way to verify books using their ISBN numbers. 

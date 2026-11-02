@@ -26,5 +26,4 @@ add_executable(LibraryServer
         Shelf.h
         Library.cpp
         Library.h
-        server.cpp
 )
