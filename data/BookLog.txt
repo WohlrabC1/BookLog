@@ -1,4 +1,9 @@
-shelf, title, authors, Genre, ISBN, price, length, narrator
+shelf, title, authors, genre, ISBN, price, length, narrator3
 favorites,Book Lovers,{Emily Henry/},Romance,123,23.5,369,none
 favorites,Great Big Beautiful Life,{Emily Henry/},Romance,234,34.5,450,none
 favorites,Carrie Soto Is Back,{Taylor Jenkins Reid/},Historical Fiction,233,333,444,none
+Fantasy Favorites,City of Ashes,{Cassandra Clare/},Fantasy,987654,19.95,458,none
+Fantasy Favorites,A Heart So Fierce and Broken,{Brigid Kemmerer/},fanntasy,777777777,28.37,389,none
+Currently Reading,final gir l support group,{grady hendrix/},horror,9999,85.55,158,grady hendrix
+Romance,Get a life chloe brown,{tia williams/},romance,678,12.5,456,none
+Memoir,Me myself and i,{persephone/kali/},memoir,6575,12.5,345,Bob

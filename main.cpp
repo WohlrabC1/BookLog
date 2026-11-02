@@ -36,13 +36,24 @@ int main() {
                 break;
             }
             case 2: {
+                cout << "current shelves: ";
+                for (int i = 0; i < shelves.size(); i++) {
+                    if (i == shelves.size() - 1) {
+                        cout << shelves[i].getShelfName() << endl;
+                    }
+                    else {
+                        cout << shelves[i].getShelfName() << ",";
+                    }
+                }
                 string shelf_name = validate_strings("Which shelf would you like to remove a book from?");
                 int shelfIndex = find_or_create_shelf(shelves, shelf_name);
-                shelves[shelfIndex].displayShelf();
 
-                string removed_book = validate_strings("which book would you like to remove?");
-                shelves[shelfIndex].removeBook(removed_book);
-                break;
+                if ( shelfIndex >= 0) {
+                    shelves[shelfIndex].displayShelf();
+                    string removed_book = validate_strings("which book would you like to remove?");
+                    shelves[shelfIndex].removeBook(removed_book);
+                    break;
+                }
             }
                 case 3: {
                 cout << "current shelves: ";
@@ -60,70 +71,83 @@ int main() {
                 break;
             }
             case 4: {
+                cout << "current shelves: ";
+                for (int i = 0; i < shelves.size(); i++) {
+                    if (i == shelves.size() - 1) {
+                        cout << shelves[i].getShelfName() << endl;
+                    }
+                    else {
+                        cout << shelves[i].getShelfName() << ",";
+                    }
+                }
                 string shelf_name = validate_strings("Which shelf would you like to update a book on?");
                 int shelfIndex = find_or_create_shelf(shelves, shelf_name);
-                shelves[shelfIndex].displayShelf();
 
-                string book_to_update = validate_strings("Which book would you like to update?");
-                string audio = lower(validate_strings("is it an audio book? (yes/no)"));
-                shared_ptr<Book> update_book = nullptr;
-                if (audio == "yes") {
-                    update_book = shelves[shelfIndex].find_book(book_to_update);
-                }
-                else if (audio == "no") {
-                    update_book = shelves[shelfIndex].find_book(book_to_update);
-                }
-                else {
-                    cout << "Invalid choice. Please enter yes or no.\n";
-                }
+                if (shelfIndex >= 0) {
+                    shelves[shelfIndex].displayShelf();
 
-                string field_to_update = validate_strings("Which field of the book would you like to update?");
-
-                if (lower(field_to_update) == "title") {
-                    string title = validate_strings("New title: ");
-                    update_book->set_title(title);
-                }
-
-                else if (lower(field_to_update) == "author") {
-                    string author = validate_strings("New author: ");
-                    update_book->set_author(author);
-                }
-
-                else if (lower(field_to_update) == "genre") {
-                    string genre = validate_strings("New genre: ");
-                    update_book->set_genre(genre);
-                }
-
-                else if (lower(field_to_update) == "isbn") {
-                    string isbn = validate_strings("New ISBN: ");
-                    update_book->set_ISBN(isbn);
-                }
-
-                else if (lower(field_to_update) == "price") {
-                    double price = validate_double("New price: ");
-                    update_book->set_retail_price(price);
-                }
-
-                else if (lower(field_to_update) == "length") {
+                    string book_to_update = validate_strings("Which book would you like to update?");
+                    string audio = lower(validate_strings("is it an audio book? (yes/no)"));
+                    shared_ptr<Book> update_book = nullptr;
                     if (audio == "yes") {
-                        int length = validate_numbers("Enter Length in Minutes (numbers only!): ");
-                        update_book->set_length(length);
+                        update_book = shelves[shelfIndex].find_book(book_to_update);
                     }
                     else if (audio == "no") {
-                        int length = validate_numbers("Enter Length in Pages (numbers only!): ");
-                        update_book->set_length(length);
+                        update_book = shelves[shelfIndex].find_book(book_to_update);
                     }
+                    else {
+                        cout << "Invalid choice. Please enter yes or no.\n";
+                    }
+
+                    string field_to_update = validate_strings("Which field of the book would you like to update?");
+
+                    if (lower(field_to_update) == "title") {
+                        string title = validate_strings("New title: ");
+                        update_book->set_title(title);
+                    }
+
+                    else if (lower(field_to_update) == "author") {
+                        string author = validate_strings("New author: ");
+                        update_book->set_author(author);
+                    }
+
+                    else if (lower(field_to_update) == "genre") {
+                        string genre = validate_strings("New genre: ");
+                        update_book->set_genre(genre);
+                    }
+
+                    else if (lower(field_to_update) == "isbn") {
+                        string isbn = validate_strings("New ISBN: ");
+                        update_book->set_ISBN(isbn);
+                    }
+
+                    else if (lower(field_to_update) == "price") {
+                        double price = validate_double("New price: ");
+                        update_book->set_retail_price(price);
+                    }
+
+                    else if (lower(field_to_update) == "length") {
+                        if (audio == "yes") {
+                            int length = validate_numbers("Enter Length in Minutes (numbers only!): ");
+                            update_book->set_length(length);
+                        }
+                        else if (audio == "no") {
+                            int length = validate_numbers("Enter Length in Pages (numbers only!): ");
+                            update_book->set_length(length);
+                        }
+                    }
+
+                    else if (lower(field_to_update) == "narrator") {
+                        shared_ptr<Audio_Book> audio_book = dynamic_pointer_cast<Audio_Book>(update_book);
+                        string narrator = validate_strings("New narrator: ");
+                        audio_book->set_narrator(narrator);
+                    }
+
+                    update_book->get_info();
+                    break;
+                }
                 }
 
-                else if (lower(field_to_update) == "narrator") {
-                    shared_ptr<Audio_Book> audio_book = dynamic_pointer_cast<Audio_Book>(update_book);
-                    string narrator = validate_strings("New narrator: ");
-                    audio_book->set_narrator(narrator);
-                }
-
-                update_book->get_info();
-                break;
-            }
 
         }choice = menu();
     }
@@ -156,6 +180,7 @@ int menu() {
             return choice;
         }
     }
+}
 
 
 string lower(string word) {

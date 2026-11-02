@@ -10,7 +10,7 @@
 
 #ifndef M2OEP_CWOHLRAB_SHELF_H
 #define M2OEP_CWOHLRAB_SHELF_H
-
+using namespace std;
 
 class Shelf {
 protected:

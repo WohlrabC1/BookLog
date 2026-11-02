@@ -41,7 +41,7 @@ void loadShelves(const string& filename) {
             author_names.push_back(name_of_author);
         }
 
-        getline(ss, genre, ",");
+        getline(ss, genre, ',');
         getline(ss, ISBN, ',');
         getline(ss, price, ',');
         double price1 = stod(price); // https://www.geeksforgeeks.org/cpp/cpp-program-for-string-to-double-conversion/
