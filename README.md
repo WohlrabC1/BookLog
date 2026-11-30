@@ -14,7 +14,7 @@
 * HTML/CSS: Webpage structure and styling.
 
 ## Website URL
-* https://cwohlrab.w3.uvm.edu/BookLog/website/index.html
+* https://cwohlrab.w3.uvm.edu/BookLog/
 
   
 ## Known Bugs
