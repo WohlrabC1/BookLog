@@ -5,7 +5,7 @@
 * C++ compiler (GCC 11+, Clang 13+, or MSVC 2022+)
 
 ## Summary
-#### BookLog is a full-stack web application designed to help users organize and manage personal book collections. The application combines a C++ backend for book and bookshelf management w
+#### BookLog is a full-stack web application designed to help users organize and manage personal book collections. The application combines a C++ backend for book and bookshelf management with a Python Flask server to process and deliver book data to an interactive web interface.
 
 ## Languages
 * C++: Creates and updates bookshelves and maintains book information.
