@@ -8,13 +8,13 @@
 #### BookLog is a full-stack web application designed to help users organize and manage personal book collections. The application combines a C++ backend for book and bookshelf management w
 
 ### Languages
-#### C++: Creates and updates bookshelves and maintains book information.
-#### Python/Flask :Reads the booklog.txt file, converts book data into JSON, and makes it available to the frontend..
-####JavaScript: Processes JSON data and generates interactive webpage elements.
-####HTML/CSS: Webpage structure and styling.
+* C++: Creates and updates bookshelves and maintains book information.
+* Python/Flask :Reads the booklog.txt file, converts book data into JSON, and makes it available to the frontend..
+* JavaScript: Processes JSON data and generates interactive webpage elements.
+* HTML/CSS: Webpage structure and styling.
 
 ### Known Bugs
-#### The clicker for the book card leads to a dead-end that can only be worked around by refreshing the page. 
+* The clicker for the book card leads to a dead-end that can only be worked around by refreshing the page. 
 
 
 ### Citations
