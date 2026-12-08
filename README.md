@@ -13,9 +13,6 @@
 * JavaScript: Processes JSON data and generates interactive webpage elements.
 * HTML/CSS: Webpage structure and styling.
 
-## Known Bugs
-* The clicker for the book card leads to a dead-end that can only be worked around by refreshing the page. 
-
 
 ## Citations
 * I used these websites as references when writing code for html, css, and javascript. https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content, https://www.w3schools.com/howto/howto_js_sidenav.asp, and https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await,
