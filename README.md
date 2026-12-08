@@ -16,4 +16,5 @@
 
 ## Citations
 * I used these websites as references when writing code for html, css, and javascript. https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content, https://www.w3schools.com/howto/howto_js_sidenav.asp, and https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await,
-* Audio_Book and Book C++ classes were adapted from code given by Professor Lisa Dion. 
+* Audio_Book and Book C++ classes were adapted from code given by Professor Lisa Dion.
+* Book Covers sourced from https://openlibrary.org/dev/docs/api/covers
