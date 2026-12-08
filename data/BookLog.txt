@@ -4,3 +4,4 @@ favorites,Great Big Beautiful Life,{Emily Henry/},Romance,059344129X,34.5,432,no
 favorites,Carrie Soto Is Back,{Taylor Jenkins Reid/},Historical Fiction,0593158687,33.33,384,none
 Fantasy Favorites,City of Ashes,{Cassandra Clare/},Fantasy,1416914293,19.95,464,none
 Fantasy Favorites,A Heart So Fierce and Broken,{Brigid Kemmerer/},fanntasy,1681195119,28.37,450,none
+Favorites,The Hunger Games,{Suzanne Collins/},Dystopian,0439023483 ,30,374,none
