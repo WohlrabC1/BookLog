@@ -1,0 +1,6 @@
+shelf, title, authors, genre, ISBN, price, length, narrator3
+favorites,Book Lovers,{Emily Henry/},Romance,0593440870,23.5,384,none
+favorites,Great Big Beautiful Life,{Emily Henry/},Romance,059344129X,34.5,432,none
+favorites,Carrie Soto Is Back,{Taylor Jenkins Reid/},Historical Fiction,0593158687,33.33,384,none
+Fantasy Favorites,City of Ashes,{Cassandra Clare/},Fantasy,1416914293,19.95,464,none
+Fantasy Favorites,A Heart So Fierce and Broken,{Brigid Kemmerer/},fanntasy,1681195119,28.37,450,none
